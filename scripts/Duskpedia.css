@@ -3,7 +3,7 @@
  * Vector legado, MonoBook, Timeless e Minerva).
  * Documentação: [[Usuário:Hyperxzy/Duskpedia]]
  * Código-fonte: https://github.com/eduardogott/duskpedia
- * Versão: 0.1.0
+ * Versão: 0.2.0
  *
  * Instalação, na primeira linha de Especial:Minha página/common.css:
  *   @import url("/w/index.php?title=Usuário:Hyperxzy/Scripts/Duskpedia.css&action=raw&ctype=text/css");
@@ -35,6 +35,7 @@
 		--dusk-link: #8fb2f5;
 		--dusk-visitado: #b9a5e2;
 		--dusk-novo: #ff8f80;
+		--dusk-logotipo: hidden; /* visible mostra o logotipo da Wikipédia */
 
 		/* Codex */
 		--color-base: #d9dde5;
@@ -419,18 +420,38 @@
 		color: #fff;
 	}
 
-	/* Logotipo escrito em preto. O do MonoBook e o do Vector legado são um globo
-	   com texto: ganham só um contorno claro */
+	/* Logotipo no canto superior esquerdo: escondido, porque pisca claro a cada
+	   página. O espaço dele fica, para não mudar o resto de lugar.
+	   Para mostrar: --dusk-logotipo: visible */
+	#p-logo,
+	#p-logo-text,
+	.mw-logo,
+	.minerva-header .branding-box {
+		visibility: var(--dusk-logotipo);
+	}
+
+	/* Se for mostrado: as letras pretas ficam claras e o globo ganha um contorno */
 	.mw-logo-wordmark,
 	.mw-logo-tagline,
 	.minerva-header .branding-box img,
-	.skin-timeless #p-logo-text img {
+	#p-logo-text img {
 		filter: invert(1) hue-rotate(180deg);
 	}
 
-	.skin-vector-legacy .mw-wiki-logo,
-	.skin-monobook #p-logo a {
+	#p-logo a {
 		filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+	}
+
+	/* Selos do rodapé: botões claros com letras pretas */
+	.mw-footer .cdx-button,
+	.minerva-footer .cdx-button {
+		background-color: var(--dusk-elevado) !important;
+		border-color: var(--dusk-borda) !important;
+	}
+
+	.mw-footer .cdx-button img,
+	.minerva-footer .cdx-button img {
+		filter: invert(1) hue-rotate(180deg);
 	}
 
 	/* Formulários e edição */
@@ -866,12 +887,41 @@
 		filter: invert(1) hue-rotate(180deg);
 	}
 
-	/* Imagens: as transparentes (mapas, diagramas, brasões) precisam de fundo claro */
-	figure[typeof~="mw:File/Thumb"] .mw-file-element,
-	figure[typeof~="mw:File/Frame"] .mw-file-element,
-	.thumbimage,
-	li.gallerybox div.thumb img {
-		background-color: #dfe3ea;
+	/*
+	 * Imagens: fundo escuro, para o espaço delas não piscar claro enquanto carregam.
+	 * Vence também o fundo branco que o modo escuro nativo põe em cada uma.
+	 */
+	html:root:root .mw-body-content :is(figure, .infobox, .infobox_v2, .gallery, .tmulti, .thumb, .imagem-destaque, dd, p) img,
+	html:root:root .mw-body-content .thumbimage,
+	html:root:root .cdx-thumbnail__image,
+	html:root:root .cdx-thumbnail__placeholder,
+	html:root:root .cdx-image__placeholder,
+	html:root:root .lazy-image-placeholder,
+	html:root:root video,
+	html:root:root .mw-kartographer-container,
+	html:root:root .mw-kartographer-map,
+	html:root:root .mw-kartographer-interactive.leaflet-container {
+		background-color: var(--dusk-elevado) !important;
+	}
+
+	/*
+	 * SVG e PNG costumam ser transparentes com traço preto (mapas, diagramas,
+	 * brasões): um contorno claro os mantém legíveis no fundo escuro.
+	 */
+	html:root:root .mw-body-content :is(figure, .infobox, .infobox_v2, .gallery, .tmulti, .thumb, .imagem-destaque, .navbox-image, dd, p) img:is([src*=".svg" i], [src*=".png" i]) {
+		background-color: transparent !important; /* senão o contorno seria o da caixa */
+		filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.7));
+	}
+
+	html:root:root .mw-body-content .skin-invert-image.skin-invert-image img {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.mw-kartographer-attribution,
+	.leaflet-right.leaflet-bottom,
+	.mw-tmh-player-interstitial {
+		background-color: rgba(21, 24, 30, 0.7) !important;
+		color: var(--dusk-texto);
 	}
 
 	/* Fórmulas: letras pretas sobre transparente */
