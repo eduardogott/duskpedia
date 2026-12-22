@@ -1,0 +1,929 @@
+/* [[Usuário:Hyperxzy/Scripts/Duskpedia.css]]
+ * Duskpedia — modo escuro para a Wikipédia, em todos os temas (Vector 2022,
+ * Vector legado, MonoBook, Timeless e Minerva).
+ * Documentação: [[Usuário:Hyperxzy/Duskpedia]]
+ * Código-fonte: https://github.com/eduardogott/duskpedia
+ * Versão: 0.1.0
+ *
+ * Instalação, na primeira linha de Especial:Minha página/common.css:
+ *   @import url("/w/index.php?title=Usuário:Hyperxzy/Scripts/Duskpedia.css&action=raw&ctype=text/css");
+ *
+ * Como funciona:
+ *   1. Variáveis: os temas usam as do Codex (--color-base etc.), que são
+ *      trocadas aqui; isso já resolve quase tudo no Vector 2022 e no Minerva.
+ *   2. Cores fixas dos temas antigos, da MediaWiki e da folha da wiki.
+ *   3. Conteúdo: cores escritas à mão em predefinições (style="background…").
+ * Dentro de @media screen: a impressão continua clara.
+ */
+/*<nowiki>*/
+@media screen {
+	/* ==== 1. Variáveis ==== */
+
+	/* :root repetido para vencer html.skin-theme-clientpref-night */
+	html:root:root {
+		color-scheme: dark;
+
+		/* Próprias do Duskpedia */
+		--dusk-fundo: #15181e;
+		--dusk-superficie: #1d2129;
+		--dusk-elevado: #262b35;
+		--dusk-borda: #363d4a;
+		--dusk-tom: #2a303b; /* luminosidade dos fundos coloridos do conteúdo */
+		--dusk-texto: #d9dde5;
+		--dusk-titulo: #f1f3f7;
+		--dusk-suave: #9ea7b6;
+		--dusk-link: #8fb2f5;
+		--dusk-visitado: #b9a5e2;
+		--dusk-novo: #ff8f80;
+
+		/* Codex */
+		--color-base: #d9dde5;
+		--color-base--hover: #f1f3f7;
+		--color-emphasized: #f1f3f7;
+		--color-neutral: #bcc3cf;
+		--color-subtle: #9ea7b6;
+		--color-disabled: #4b5464;
+		--color-disabled-emphasized: #737d8f;
+		--color-inverted: #15181e;
+		--color-progressive: #8fb2f5;
+		--color-progressive--hover: #adc6fa;
+		--color-progressive--active: #c6d8fc;
+		--color-destructive: #ff8f80;
+		--color-destructive--hover: #ffab9f;
+		--color-destructive--active: #ffc9c0;
+		--color-visited: #b9a5e2;
+		--color-visited--hover: #cdbdee;
+		--color-visited--active: #dfd4f5;
+		--color-destructive--visited: #c99391;
+		--color-destructive--visited--hover: #dcb5b3;
+		--color-destructive--visited--active: #e8cecd;
+		--color-error: #ff8f80;
+		--color-error--hover: #ffab9f;
+		--color-error--active: #ffc9c0;
+		--color-warning: #ca982e;
+		--color-success: #2cb491;
+		--color-notice: #9ea7b6;
+		--color-icon-progressive: #6a8fdc;
+		--color-content-added: #80cdb3;
+		--color-content-removed: #ff8f80;
+		--color-option-red: #ff8f80;
+		--color-option-orange: #f97f26;
+		--color-option-yellow: #ca982e;
+		--color-option-lime: #5db26c;
+		--color-option-green: #2cb491;
+		--color-option-blue: #8fb2f5;
+		--color-option-purple: #b9a5e2;
+		--color-option-pink: #c690b4;
+		--color-option-maroon: #c99391;
+		--color-base--subtle: #9ea7b6;
+		--box-shadow-color-base: #737d8f;
+		--box-shadow-color-progressive--focus: #6a8fdc;
+		--box-shadow-color-progressive-selected: #8fb2f5;
+		--box-shadow-color-progressive-selected--hover: #adc6fa;
+		--box-shadow-color-progressive-selected--active: #c6d8fc;
+		--box-shadow-color-destructive--focus: #6a8fdc;
+		--box-shadow-color-inverted: #000;
+		--box-shadow-color-alpha-base: rgba(0, 0, 0, 0.87);
+		--background-color-base: #15181e;
+		--background-color-neutral: #262b35;
+		--background-color-neutral-subtle: #1d2129;
+		--background-color-interactive: #262b35;
+		--background-color-interactive--hover: #363d4a;
+		--background-color-interactive--active: #4b5464;
+		--background-color-interactive-subtle: #1d2129;
+		--background-color-interactive-subtle--hover: #262b35;
+		--background-color-interactive-subtle--active: #363d4a;
+		--background-color-disabled: #363d4a;
+		--background-color-disabled-subtle: #262b35;
+		--background-color-inverted: #f1f3f7;
+		--background-color-progressive--focus: #6a8fdc;
+		--background-color-progressive-subtle: #1b223d;
+		--background-color-progressive-subtle--hover: #233566;
+		--background-color-progressive-subtle--active: #3056a9;
+		--background-color-destructive--focus: #6a8fdc;
+		--background-color-destructive-subtle: #3c1a13;
+		--background-color-destructive-subtle--hover: #612419;
+		--background-color-destructive-subtle--active: #9f3526;
+		--background-color-error-subtle: #3c1a13;
+		--background-color-error-subtle--hover: #612419;
+		--background-color-error-subtle--active: #9f3526;
+		--background-color-warning-subtle: #2d2212;
+		--background-color-success-subtle: #132821;
+		--background-color-notice-subtle: #262b35;
+		--background-color-content-added: #233566;
+		--background-color-content-removed: #453217;
+		--background-color-target-text: #572c19;
+		--background-color-option-red: #612419;
+		--background-color-option-orange: #572c19;
+		--background-color-option-yellow: #453217;
+		--background-color-option-lime: #183f20;
+		--background-color-option-green: #153d31;
+		--background-color-option-blue: #233566;
+		--background-color-option-purple: #353262;
+		--background-color-option-pink: #4e2c40;
+		--background-color-option-maroon: #512e2e;
+		--background-color-backdrop-light: rgba(0, 0, 0, 0.65);
+		--background-color-backdrop-dark: rgba(255, 255, 255, 0.65);
+		--border-color-base: #737d8f;
+		--border-color-emphasized: #d9dde5;
+		--border-color-subtle: #4b5464;
+		--border-color-muted: #363d4a;
+		--border-color-interactive--hover: #9ea7b6;
+		--border-color-interactive--active: #bcc3cf;
+		--border-color-disabled: #4b5464;
+		--border-color-inverted: #15181e;
+		--border-color-progressive: #6a8fdc;
+		--border-color-progressive--hover: #8fb2f5;
+		--border-color-progressive--active: #adc6fa;
+		--border-color-progressive--focus: #6a8fdc;
+		--border-color-destructive--hover: #ff8f80;
+		--border-color-destructive--active: #ffab9f;
+		--border-color-destructive--focus: #6a8fdc;
+		--border-color-error--hover: #ff8f80;
+		--border-color-error--active: #ffab9f;
+		--border-color-warning--hover: #ca982e;
+		--border-color-warning--active: #edb537;
+		--border-color-content-added: #233566;
+		--border-color-content-removed: #987027;
+		--color-link: var(--color-progressive);
+		--color-link--hover: var(--color-progressive--hover);
+		--color-link--active: var(--color-progressive--active);
+		--color-link--visited: var(--color-visited);
+		--color-link--visited--hover: var(--color-visited--hover);
+		--color-link--visited--active: var(--color-visited--active);
+		--color-link-red: var(--color-destructive);
+		--color-link-red--hover: var(--color-destructive--hover);
+		--color-link-red--active: var(--color-destructive--active);
+		--color-link-red--visited: var(--color-destructive--visited);
+		--color-placeholder: #8d97a8;
+		--background-color-button-quiet--hover: rgba(217, 221, 229, 0.08);
+		--background-color-button-quiet--active: rgba(217, 221, 229, 0.16);
+		--background-color-tab-list-item-framed--hover: rgba(217, 221, 229, 0.1);
+		--background-color-tab-list-item-framed--active: rgba(217, 221, 229, 0.2);
+	}
+
+	/* ==== 2. Temas e interface ==== */
+
+	html body {
+		background: var(--dusk-fundo);
+		color: var(--dusk-texto);
+	}
+
+	a,
+	.toctogglelabel,
+	.mw-parser-output a.extiw,
+	.mw-parser-output a.external {
+		color: var(--dusk-link);
+	}
+
+	a:visited,
+	.mw-parser-output a.extiw:visited,
+	.mw-parser-output a.external:visited {
+		color: var(--dusk-visitado);
+	}
+
+	a:hover,
+	a:active,
+	.mw-parser-output a.extiw:hover,
+	.mw-parser-output a.external:hover {
+		color: var(--color-progressive--hover);
+	}
+
+	a.new,
+	.new a,
+	.mw-usertoollinks-contribs-no-edits {
+		color: var(--dusk-novo);
+	}
+
+	a.new:visited,
+	.new a:visited,
+	.mw-usertoollinks-contribs-no-edits:visited {
+		color: var(--color-destructive--visited);
+	}
+
+	h1, h2, h3, h4, h5, h6,
+	.mw-heading,
+	.tocnumber {
+		color: var(--dusk-titulo);
+		border-color: var(--dusk-borda);
+	}
+
+	hr {
+		background-color: var(--dusk-borda);
+		border-color: var(--dusk-borda);
+	}
+
+	/* Vector legado */
+	.skin-vector-legacy .mw-body,
+	.skin-vector-legacy .parsoid-body {
+		background-color: var(--dusk-superficie);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	.skin-vector-legacy #mw-page-base {
+		background: var(--dusk-fundo);
+	}
+
+	.skin-vector-legacy #mw-head-base {
+		background: none;
+	}
+
+	.skin-vector-legacy .vector-menu-tabs,
+	.skin-vector-legacy .vector-menu-tabs a,
+	.skin-vector-legacy #mw-head .vector-menu-dropdown .vector-menu-heading {
+		background-image: linear-gradient(to bottom, transparent 0, var(--dusk-borda) 100%);
+	}
+
+	.skin-vector-legacy .vector-menu-tabs-legacy li {
+		background: linear-gradient(to top, var(--dusk-elevado) 0, var(--dusk-fundo) 100%);
+	}
+
+	.skin-vector-legacy .vector-menu-tabs-legacy .selected {
+		background: var(--dusk-superficie);
+	}
+
+	.skin-vector-legacy .vector-menu-tabs-legacy li a,
+	.skin-vector-legacy .vector-menu-tabs-legacy li a:visited {
+		color: var(--dusk-link);
+	}
+
+	.skin-vector-legacy .vector-menu-tabs-legacy li.new a,
+	.skin-vector-legacy .vector-menu-tabs-legacy li.new a:visited {
+		color: var(--dusk-novo);
+	}
+
+	.skin-vector-legacy .vector-menu-tabs-legacy .selected a,
+	.skin-vector-legacy .vector-menu-tabs-legacy .selected a:visited {
+		color: var(--dusk-titulo);
+	}
+
+	.skin-vector-legacy .vector-menu-dropdown .vector-menu-content {
+		background-color: var(--dusk-elevado);
+		border-color: var(--dusk-borda);
+	}
+
+	.skin-vector-legacy .vector-legacy-sidebar .vector-menu-portal .vector-menu-heading {
+		background-image: linear-gradient(to right, transparent 0, var(--dusk-borda) 33%, var(--dusk-borda) 66%, transparent 100%);
+		color: var(--dusk-suave);
+	}
+
+	.skin-vector-legacy .vector-menu-heading,
+	.skin-vector-legacy #pt-anonuserpage,
+	.skin-vector-legacy .mw-footer li {
+		color: var(--dusk-suave);
+	}
+
+	.skin-vector-legacy .vector-legacy-sidebar .vector-menu-portal .vector-menu-content li a,
+	.skin-vector-legacy .vector-legacy-sidebar .vector-menu-portal .vector-menu-content li a:visited {
+		color: var(--dusk-link);
+	}
+
+	.skin-vector-legacy .vector-search-box-input {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	/* MonoBook */
+	.skin-monobook.skin-monobook #content,
+	.skin-monobook.skin-monobook .mw-body,
+	.skin-monobook.skin-monobook .mw-portlet > div,
+	.skin-monobook.skin-monobook .pBody,
+	.skin-monobook.skin-monobook .mw-footer,
+	.skin-monobook.skin-monobook #searchBody,
+	.skin-monobook.skin-monobook .menu-toggle {
+		background-color: var(--dusk-superficie);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	.skin-monobook.skin-monobook #p-personal > div,
+	.skin-monobook.skin-monobook #p-personal .pBody,
+	.skin-monobook.skin-monobook #p-cactions > div,
+	.skin-monobook.skin-monobook #p-cactions .pBody {
+		background: transparent;
+	}
+
+	html .skin-monobook.skin-monobook.skin-monobook #p-personal li a {
+		color: var(--dusk-link);
+	}
+
+	html .skin-monobook.skin-monobook.skin-monobook #p-personal li a:hover {
+		background-color: var(--dusk-elevado);
+	}
+
+	html .skin-monobook.skin-monobook.skin-monobook #p-cactions li,
+	html .skin-monobook.skin-monobook.skin-monobook #p-cactions li a,
+	html .skin-monobook.skin-monobook.skin-monobook #p-cactions-mobile li a {
+		background-color: var(--dusk-elevado);
+		border-color: var(--dusk-borda);
+		color: var(--dusk-link);
+	}
+
+	html .skin-monobook.skin-monobook.skin-monobook #p-cactions li.selected,
+	html .skin-monobook.skin-monobook.skin-monobook #p-cactions li.selected a,
+	html .skin-monobook.skin-monobook.skin-monobook #p-cactions li a:hover {
+		background-color: var(--dusk-superficie);
+		color: var(--dusk-titulo);
+	}
+
+	html .skin-monobook.skin-monobook.skin-monobook #p-personal li a.new,
+	html .skin-monobook.skin-monobook.skin-monobook #p-cactions .new a {
+		color: var(--dusk-novo);
+	}
+
+	.skin-monobook #siteSub a,
+	.skin-monobook #contentSub,
+	.skin-monobook #mw-content-subtitle,
+	.skin-monobook #contentSub2 {
+		color: var(--dusk-suave);
+	}
+
+	/* Timeless */
+	.skin-timeless #mw-content-container,
+	.skin-timeless #menus-cover {
+		background: var(--dusk-fundo);
+	}
+
+	.skin-timeless #mw-header-container,
+	.skin-timeless #mw-header-hack,
+	.skin-timeless #mw-header-nav-hack,
+	.skin-timeless #mw-content,
+	.skin-timeless #mw-content-block,
+	.skin-timeless #localNotice,
+	.skin-timeless #simpleSearch,
+	.skin-timeless #mw-site-navigation .sidebar-chunk,
+	.skin-timeless #mw-related-navigation .sidebar-chunk,
+	.skin-timeless #mw-site-navigation .sidebar-inner,
+	.skin-timeless #mw-related-navigation .sidebar-inner,
+	.skin-timeless #personal .dropdown,
+	.skin-timeless #p-variants-desktop .dropdown {
+		background-color: var(--dusk-superficie);
+		border-color: var(--dusk-borda);
+		color: var(--dusk-texto);
+	}
+
+	/* A faixa colorida do cabeçalho é o próprio fundo do #mw-header-hack */
+	.skin-timeless .color-left,
+	.skin-timeless .color-middle,
+	.skin-timeless .color-right {
+		opacity: 0.7;
+	}
+
+	.skin-timeless .sidebar-chunk h3,
+	.skin-timeless .sidebar-chunk label,
+	.skin-timeless .dropdown h3,
+	.skin-timeless .dropdown label,
+	.skin-timeless .mw-body h1,
+	.skin-timeless .mw-body h2,
+	.skin-timeless .mw-body .mw-heading1,
+	.skin-timeless .mw-body .mw-heading2 {
+		border-bottom-color: var(--dusk-borda);
+	}
+
+	.skin-timeless .dropdown::before,
+	.skin-timeless .sidebar-inner::before {
+		border-bottom-color: var(--dusk-borda);
+	}
+
+	.skin-timeless .dropdown::after,
+	.skin-timeless .sidebar-inner::after {
+		border-bottom-color: var(--dusk-superficie);
+	}
+
+	.skin-timeless #p-logo-text a,
+	.skin-timeless .tools-inline li.selected a,
+	.skin-timeless .dropdown .selected a {
+		color: var(--dusk-titulo);
+	}
+
+	.skin-timeless .mw-footer-container {
+		background: var(--dusk-fundo);
+		border-color: var(--dusk-borda);
+	}
+
+	/* Sugestões de busca */
+	.suggestions .suggestions-special,
+	.suggestions .suggestions-results {
+		background-color: var(--dusk-elevado);
+		border-color: var(--dusk-borda);
+	}
+
+	.suggestions .suggestions-result {
+		color: var(--dusk-texto);
+	}
+
+	.suggestions .suggestions-result-current {
+		background-color: #36c;
+		color: #fff;
+	}
+
+	/* Logotipo escrito em preto. O do MonoBook e o do Vector legado são um globo
+	   com texto: ganham só um contorno claro */
+	.mw-logo-wordmark,
+	.mw-logo-tagline,
+	.minerva-header .branding-box img,
+	.skin-timeless #p-logo-text img {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.skin-vector-legacy .mw-wiki-logo,
+	.skin-monobook #p-logo a {
+		filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+	}
+
+	/* Formulários e edição */
+	textarea,
+	select,
+	input:not([type]),
+	input[type="text"],
+	input[type="search"],
+	input[type="number"],
+	input[type="password"],
+	input[type="email"],
+	input[type="url"] {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	fieldset {
+		border-color: var(--dusk-borda);
+	}
+
+	.editOptions,
+	div.editOptions {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	.wikiEditor-ui,
+	.wikiEditor-ui .wikiEditor-ui-view,
+	.wikiEditor-ui .wikiEditor-ui-top,
+	.wikiEditor-ui-toolbar,
+	.wikiEditor-ui-toolbar .sections .section,
+	.wikiEditor-ui-toolbar .booklet > .index,
+	.wikiEditor-ui-toolbar .booklet > .pages {
+		background-color: var(--dusk-superficie);
+		border-color: var(--dusk-borda);
+	}
+
+	/* Históricos, listas de mudanças e registros */
+	.mw-datatable,
+	.mw-datatable td,
+	.mw-datatable th {
+		background-color: var(--dusk-superficie);
+		border-color: var(--dusk-borda);
+	}
+
+	.mw-datatable th {
+		background-color: var(--dusk-elevado);
+	}
+
+	.mw-datatable tr:hover td {
+		background-color: var(--background-color-progressive-subtle);
+	}
+
+	.mw-plusminus-pos {
+		color: #6fcf9f;
+	}
+
+	.mw-plusminus-neg {
+		color: var(--dusk-novo);
+	}
+
+	html .wb-langlinks-link > a:is(:link, :visited) {
+		color: var(--dusk-suave) !important;
+	}
+
+	.mw-plusminus-null,
+	.autocomment,
+	.autocomment a,
+	.autocomment a:visited,
+	li span.deleted,
+	span.history-deleted,
+	span.mw-history-suppressed {
+		color: var(--dusk-suave);
+	}
+
+	.unpatrolled {
+		color: var(--dusk-novo);
+	}
+
+	.not-patrolled {
+		background-color: #3a3215;
+	}
+
+	.mw-update-icon,
+	.mw-merge-icon {
+		background-color: var(--dusk-texto);
+	}
+
+	#pagehistory li.selected {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+		outline-color: var(--dusk-borda);
+	}
+
+	.mw-tempuserlink,
+	html a.mw-tempuserlink.mw-userlink.external {
+		background-color: rgba(217, 221, 229, 0.1) !important;
+		outline-color: transparent;
+	}
+
+	/* Diffs */
+	.diff-context,
+	td.diff-context {
+		background-color: var(--dusk-superficie);
+		border-color: var(--dusk-borda);
+		color: var(--dusk-suave);
+	}
+
+	td.diff-addedline {
+		border-color: #4a78d0;
+	}
+
+	td.diff-deletedline {
+		border-color: #b98a2e;
+	}
+
+	td.diff-addedline .diffchange,
+	.mw-diff-inline-added ins,
+	.mw-diff-inline-changed ins {
+		background-color: #274690;
+		color: #e6eeff;
+	}
+
+	td.diff-deletedline .diffchange,
+	.mw-diff-inline-deleted del,
+	.mw-diff-inline-changed del {
+		background-color: #6b4a12;
+		color: #fff0d2;
+	}
+
+	/* Avisos da interface */
+	.usermessage {
+		background-color: #3a2c0c;
+		border-color: #8a6a1c;
+		color: var(--dusk-texto);
+	}
+
+	/* Ícones pretos do OOUI (os coloridos e os já invertidos ficam) */
+	.oo-ui-iconElement-icon:not(.oo-ui-image-progressive, .oo-ui-image-destructive, .oo-ui-image-invert, .oo-ui-image-error, .oo-ui-image-success, .oo-ui-image-warning, .oo-ui-checkboxInputWidget-checkIcon, .mw-no-invert),
+	.oo-ui-indicatorElement-indicator {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.oo-ui-buttonElement-framed.oo-ui-widget-disabled > .oo-ui-buttonElement-button > .oo-ui-labelElement-label {
+		color: var(--dusk-suave);
+	}
+
+	/* MonoBook usa o tema Apex do OOUI, que não tem variáveis */
+	html:root .skin-monobook .oo-ui-buttonElement-framed > .oo-ui-buttonElement-button,
+	html:root .skin-monobook .oo-ui-tagItemWidget,
+	html:root .skin-monobook .oo-ui-toggleSwitchWidget,
+	html:root .skin-monobook .oo-ui-toggleSwitchWidget-grip {
+		background-color: var(--dusk-borda);
+		background-image: none;
+		border-color: var(--color-disabled);
+		color: var(--dusk-texto);
+		text-shadow: none;
+	}
+
+	html:root .skin-monobook .oo-ui-buttonElement-framed.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive > .oo-ui-buttonElement-button,
+	html:root .skin-monobook .oo-ui-toggleSwitchWidget.oo-ui-toggleWidget-on {
+		background-color: #2f5bb7;
+		border-color: #4a78d0;
+		color: #fff;
+	}
+
+	html:root .skin-monobook .oo-ui-buttonElement-frameless > .oo-ui-buttonElement-button > .oo-ui-labelElement-label,
+	html:root .skin-monobook .oo-ui-optionWidget,
+	html:root .skin-monobook .oo-ui-messageDialog-title,
+	html:root .skin-monobook .oo-ui-messageDialog-message,
+	html:root .skin-monobook .oo-ui-processDialog-errors-title {
+		color: var(--dusk-texto);
+	}
+
+	html:root .skin-monobook .oo-ui-buttonElement-frameless.oo-ui-flaggedElement-progressive > .oo-ui-buttonElement-button > .oo-ui-labelElement-label {
+		color: var(--dusk-link);
+	}
+
+	html:root .skin-monobook .oo-ui-buttonElement.oo-ui-flaggedElement-destructive > .oo-ui-buttonElement-button > .oo-ui-labelElement-label {
+		color: var(--dusk-novo);
+	}
+
+	html:root .skin-monobook .oo-ui-textInputWidget .oo-ui-inputWidget-input,
+	html:root .skin-monobook .oo-ui-dropdownInputWidget select,
+	html:root .skin-monobook .oo-ui-dropdownWidget .oo-ui-dropdownWidget-handle,
+	html:root .skin-monobook .oo-ui-tagMultiselectWidget-handle,
+	html:root .skin-monobook .oo-ui-menuSelectWidget,
+	html:root .skin-monobook .oo-ui-popupWidget-popup,
+	html:root .skin-monobook .oo-ui-selectFileInputWidget-dropTarget,
+	html:root .skin-monobook .oo-ui-window-frame,
+	html:root .skin-monobook .oo-ui-outlineControlsWidget,
+	html:root .skin-monobook .oo-ui-tabSelectWidget-framed,
+	html:root .skin-monobook .oo-ui-messageWidget.oo-ui-messageWidget-block {
+		background-color: var(--dusk-elevado);
+		border-color: var(--dusk-borda);
+		color: var(--dusk-texto);
+	}
+
+	html:root .skin-monobook .oo-ui-optionWidget-highlighted,
+	html:root .skin-monobook .oo-ui-optionWidget-selected,
+	html:root .skin-monobook .oo-ui-tabOptionWidget.oo-ui-optionWidget-selected {
+		background-color: #2c3f6e;
+		color: var(--dusk-titulo);
+	}
+
+	html:root .skin-monobook .oo-ui-widget-disabled > .oo-ui-buttonElement-button,
+	html:root .skin-monobook .oo-ui-widget-disabled .oo-ui-inputWidget-input,
+	html:root .skin-monobook .oo-ui-widget-disabled.oo-ui-optionWidget {
+		background: var(--dusk-superficie);
+		color: var(--color-disabled-emphasized);
+	}
+
+	/* ==== 3. Conteúdo ==== */
+
+	/*
+	 * Tabelas e caixas com classe. O html:root à frente é para vencer os
+	 * TemplateStyles, que vêm no corpo da página, depois desta folha.
+	 */
+	html:root .wikitable,
+	html:root table.prettytable,
+	html:root .mw_metadata {
+		background-color: var(--dusk-superficie);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	html:root .wikitable > tr > th,
+	html:root .wikitable > tr > td,
+	html:root .wikitable > * > tr > th,
+	html:root .wikitable > * > tr > td,
+	html:root table.prettytable th,
+	html:root table.prettytable td,
+	html:root .mw_metadata th,
+	html:root .mw_metadata td {
+		border-color: var(--dusk-borda);
+	}
+
+	html:root .wikitable > tr > th,
+	html:root .wikitable > * > tr > th,
+	html:root table.prettytable th,
+	html:root .mw_metadata th {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-titulo);
+	}
+
+	html:root .toc,
+	html:root .toccolours,
+	html:root ul#filetoc,
+	html:root .mw-warning,
+	html:root .catlinks,
+	html:root .infobox,
+	html:root .infobox_v2,
+	html:root .thumbinner,
+	html:root div.thumbinner,
+	html:root figure[typeof~="mw:File/Thumb"],
+	html:root figure[typeof~="mw:File/Frame"],
+	html:root figure[typeof~="mw:File/Thumb"] > figcaption,
+	html:root figure[typeof~="mw:File/Frame"] > figcaption,
+	html:root li.gallerybox div.thumb,
+	html:root div.NavFrame,
+	html:root div.NavPic,
+	html:root div.Boxmerge,
+	html:root div.noarticletext,
+	html:root #atalho,
+	html:root .caixaMW,
+	html:root .caixa,
+	html:root .tmbox,
+	html:root .ombox,
+	html:root .cmbox,
+	html:root .fmbox,
+	html:root .flexquote,
+	html:root .sidebar,
+	html:root .messagebox,
+	html:root .navbox,
+	html:root .navbox-subgroup {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	/* A borda esquerda dos avisos indica o tipo e fica como está */
+	html:root .ambox {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+		border-top-color: var(--dusk-borda);
+		border-right-color: var(--dusk-borda);
+		border-bottom-color: var(--dusk-borda);
+	}
+
+	html:root .catlinks li,
+	html:root .navbox-list,
+	html:root tr + tr > .navbox-abovebelow,
+	html:root tr + tr > .navbox-group,
+	html:root tr + tr > .navbox-image,
+	html:root tr + tr > .navbox-list,
+	html:root .infobox td,
+	html:root .infobox th {
+		border-color: var(--dusk-borda);
+	}
+
+	html:root .navbox-even {
+		background-color: var(--dusk-superficie);
+	}
+
+	html:root .navbox th,
+	html:root .navbox-title,
+	html:root .navbox-abovebelow,
+	html:root th.navbox-group,
+	html:root:root .navbox-subgroup .navbox-title,
+	html:root:root .navbox-subgroup .navbox-group,
+	html:root:root .navbox-subgroup .navbox-abovebelow {
+		background-color: #2d3350;
+		color: var(--dusk-titulo);
+	}
+
+	html:root div.NavFrame div.NavHead {
+		background-color: var(--dusk-borda);
+		color: var(--dusk-titulo);
+	}
+
+	html:root .infobox_v2 .topo,
+	html:root .infobox_v2 .midia {
+		color: var(--dusk-titulo);
+	}
+
+	html:root pre,
+	html:root code,
+	html:root .mw-code {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+		border-color: var(--dusk-borda);
+	}
+
+	html:root blockquote,
+	html:root .vector-body blockquote {
+		border-color: var(--dusk-borda);
+	}
+
+	html:root .mw-parser-output .inline-quote-talk {
+		color: #6fcf9f;
+	}
+
+	mark {
+		background-color: #5c4d10;
+		color: #fff3c4;
+	}
+
+	html:root .citation:target,
+	html:root ol.references li:target,
+	html:root sup.reference:target,
+	html:root body.action-info .mw-body-content :target {
+		background-color: #233566;
+	}
+
+	/* Níveis das discussões: a wiki alterna o fundo a cada nível */
+	html:root .ns-talk dl {
+		border-color: #33415f !important;
+	}
+
+	html:root .ns-talk .mw-body-content dl {
+		background: transparent !important;
+	}
+
+	/* Página principal */
+	html:root .mw-parser-output .main-page-block-heading {
+		background-color: var(--dusk-elevado);
+		border-color: var(--dusk-borda);
+		color: var(--dusk-titulo);
+	}
+
+	html:root .mw-parser-output .main-page-block-contents {
+		border-color: var(--dusk-fundo);
+	}
+
+	/*
+	 * Fundos escritos no style="" ou no bgcolor="": em vez de apagar a cor, o modo
+	 * de mesclagem "luminosity" mantém o matiz e troca a luminosidade pela de
+	 * --dusk-tom. Qualquer cor vira a sua versão escura, sempre com o mesmo
+	 * contraste para o texto. Ficam de fora: fundos transparentes, imagens,
+	 * variáveis do Codex (já escuras), células vazias, legendas e desenhos
+	 * montados com position (ex.: uniformes de futebol).
+	 */
+	.mw-parser-output :is(table, thead, tbody, tr, th, td, caption, div, p, dl, dd, ul, ol, li, blockquote):is([style*="background:" i], [style*="background-color" i], [style*="background :" i], [bgcolor]):not([style*="background:transparent" i], [style*="background: transparent" i], [style*="background-color:transparent" i], [style*="background-color: transparent" i], [style*="background:none" i], [style*="background: none" i], [style*="background:inherit" i], [style*="background: inherit" i], [style*="background-color:inherit" i], [style*="background-color: inherit" i], [style*="url(" i], [style*="gradient" i], [style*="var(--background" i], [style*="position:relative" i], [style*="position: relative" i], [style*="position:absolute" i], [style*="position: absolute" i], [class*="legend" i], :empty, .notheme, .notheme *),
+	.mw-parser-output .main-page-responsive-columns > div,
+	.mw-parser-output .main-page-third-row > div {
+		background-image: linear-gradient(var(--dusk-tom), var(--dusk-tom)) !important;
+		background-blend-mode: luminosity !important;
+		color: var(--dusk-texto) !important;
+		border-color: var(--dusk-borda);
+	}
+
+	/* O modo escuro nativo põe letra preta em tudo o que tem fundo no style="" */
+	html:root:root .mw-parser-output [style*="background" i]:is([style*="var(--background" i], [style*="transparent" i], [style*="background:none" i], [style*="background: none" i], [style*="background:inherit" i], [style*="background: inherit" i]):not([style*="url(" i], .notheme, .notheme *) {
+		color: inherit;
+	}
+
+	/* Desenhos montados com position (mapas com rótulos, uniformes): ficam claros */
+	.mw-parser-output :is([style*="position:relative" i], [style*="position: relative" i], [style*="position:absolute" i], [style*="position: absolute" i])[style*="background" i]:not([style*="transparent" i], [style*="var(" i]) {
+		--dusk-link: #1a4a9c;
+		--dusk-visitado: #54408c;
+		--dusk-novo: #a3180c;
+		color: #202122;
+	}
+
+	/* Realces dentro do texto: a cor fica, com letra escura se não houver outra */
+	.mw-parser-output :is(span, font, b, i, em, strong, small, big, abbr, a):is([style*="background:" i], [style*="background-color" i]):not([style*="transparent" i], [style*="none" i], [style*="inherit" i], [style*="var(--" i], [style^="color" i], [style*=";color" i], [style*="; color" i]) {
+		--dusk-link: #1a4a9c;
+		--dusk-visitado: #54408c;
+		--dusk-novo: #a3180c;
+		color: #202122;
+	}
+
+	/* Texto preto escrito à mão, que sumiria no fundo escuro */
+	.mw-parser-output :is([style^="color:black" i], [style*=";color:black" i], [style*="; color:black" i], [style*="color: black" i], [style^="color:#000" i], [style*=";color:#000" i], [style*="; color:#000" i], [style*="color: #000" i], [style*="color:#111" i], [style*="color: #111" i], [style*="color:#202122" i], [style*="color: #202122" i], [style*="color:#222" i], [style*="color: #222" i], [style*="color:#333" i], [style*="color: #333" i], font[color="black" i], font[color="#000" i], font[color="#000000" i]):not([style*="background" i], :is([style*="position:relative" i], [style*="position: relative" i], [style*="position:absolute" i], [style*="position: absolute" i])[style*="background" i] *, .notheme, .notheme *) {
+		color: var(--dusk-texto) !important;
+		filter: none !important;
+	}
+
+	/* Cinzas escuros */
+	.mw-parser-output :is([style^="color:#4" i], [style*=";color:#4" i], [style*="; color:#4" i], [style^="color:#555" i], [style*=";color:#555" i], [style*="; color:#555" i], [style*=" color: #555" i], [style^="color: #555" i], [style*="color:#666" i], [style*="color: #666" i], [style*="color:gray" i], [style*="color: gray" i], [style*="color:grey" i], [style*="color: grey" i]):not([style*="background" i], :is([style*="position:relative" i], [style*="position: relative" i], [style*="position:absolute" i], [style*="position: absolute" i])[style*="background" i] *, .notheme, .notheme *) {
+		color: var(--dusk-suave) !important;
+		filter: none !important;
+	}
+
+	/*
+	 * Outras cores de texto (assinaturas, sobretudo): escolhidas para fundo branco,
+	 * logo escuras. Inverter e girar o matiz clareia sem mudar a cor. Só em trechos
+	 * sem links, imagens ou outras cores dentro, e fora de fundos coloridos.
+	 */
+	.mw-parser-output :is(:is(span, b, i, em, strong, small, big, sup, sub)[style*="color" i], font[color]):not([style*="background" i], [style*="border-color" i], [style*="inherit" i], [style*="var(" i], [style*="transparent" i], [style*="white" i], [style*="#fff" i], [style*="#faf" i], [style*="#f8f" i], [style*="yellow" i], [style*="gold" i], [style*="orange" i], [style*="lime" i], [style*="silver" i], [style*="#c0c0c0" i], [color="white" i], [color^="#fff" i], [color="yellow" i], [color="orange" i], [style*="background" i] *, [bgcolor] *, .notheme, .notheme *):not(:has(a, img, [style], font)) {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	/* Imagens: as transparentes (mapas, diagramas, brasões) precisam de fundo claro */
+	figure[typeof~="mw:File/Thumb"] .mw-file-element,
+	figure[typeof~="mw:File/Frame"] .mw-file-element,
+	.thumbimage,
+	li.gallerybox div.thumb img {
+		background-color: #dfe3ea;
+	}
+
+	/* Fórmulas: letras pretas sobre transparente */
+	.mwe-math-fallback-image-inline,
+	.mwe-math-fallback-image-display {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	/* Código colorido */
+	.mw-highlight,
+	.mw-highlight pre {
+		background-color: var(--dusk-elevado);
+		color: var(--dusk-texto);
+	}
+
+	.mw-highlight :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs) {
+		color: #8d97a8;
+	}
+
+	.mw-highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .ow) {
+		color: #c9a7f5;
+	}
+
+	.mw-highlight :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+		color: #a5d6a0;
+	}
+
+	.mw-highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .no) {
+		color: #f0b780;
+	}
+
+	.mw-highlight :is(.na, .nb, .nc, .nd, .ne, .nf, .fm, .nx, .bp) {
+		color: #8fc7f5;
+	}
+
+	.mw-highlight :is(.n, .o, .p, .nv, .nn, .nl, .ni, .py, .vc, .vg, .vi) {
+		color: var(--dusk-texto);
+	}
+
+	.mw-highlight :is(.err, .gd, .gr) {
+		color: var(--dusk-novo);
+		background-color: transparent;
+	}
+
+	/* Trechos que pedem o tema claro (class="notheme") */
+	.notheme {
+		color-scheme: light;
+		--dusk-link: #36c;
+		--dusk-visitado: #6a60b0;
+		--dusk-novo: #bf3c2c;
+		background-color: #fff;
+		color: #202122;
+	}
+}
+/*</nowiki>*/
