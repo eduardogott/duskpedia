@@ -1,6 +1,6 @@
 {
 	"name": "duskpedia",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"private": true,
 	"description": "Modo escuro (CSS de usuário) para a Wikipédia, em todos os temas",
 	"repository": {

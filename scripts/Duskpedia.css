@@ -3,7 +3,7 @@
  * Vector legado, MonoBook, Timeless e Minerva).
  * Documentação: [[Usuário:Hyperxzy/Duskpedia]]
  * Código-fonte: https://github.com/eduardogott/duskpedia
- * Versão: 0.2.0
+ * Versão: 0.2.1
  *
  * Instalação, na primeira linha de Especial:Minha página/common.css:
  *   @import url("/w/index.php?title=Usuário:Hyperxzy/Scripts/Duskpedia.css&action=raw&ctype=text/css");
@@ -35,7 +35,7 @@
 		--dusk-link: #8fb2f5;
 		--dusk-visitado: #b9a5e2;
 		--dusk-novo: #ff8f80;
-		--dusk-logotipo: hidden; /* visible mostra o logotipo da Wikipédia */
+		--dusk-logotipo: 0.25; /* opacidade do logotipo: 0 esconde, 1 mostra normal */
 
 		/* Codex */
 		--color-base: #d9dde5;
@@ -420,17 +420,16 @@
 		color: #fff;
 	}
 
-	/* Logotipo no canto superior esquerdo: escondido, porque pisca claro a cada
-	   página. O espaço dele fica, para não mudar o resto de lugar.
-	   Para mostrar: --dusk-logotipo: visible */
+	/* Logotipo no canto superior esquerdo: bem apagado, para não piscar claro a
+	   cada página. Ajuste em --dusk-logotipo */
 	#p-logo,
 	#p-logo-text,
 	.mw-logo,
 	.minerva-header .branding-box {
-		visibility: var(--dusk-logotipo);
+		opacity: var(--dusk-logotipo);
 	}
 
-	/* Se for mostrado: as letras pretas ficam claras e o globo ganha um contorno */
+	/* As letras pretas ficam claras e o globo ganha um contorno */
 	.mw-logo-wordmark,
 	.mw-logo-tagline,
 	.minerva-header .branding-box img,

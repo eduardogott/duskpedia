@@ -4,7 +4,7 @@
 |autor              = [[Usuário:Hyperxzy|Hyperxzy]]
 |estado             = beta
 |temas              = Todos
-|versão             = 0.2.0
+|versão             = 0.2.1
 |código             = [[Usuário:Hyperxzy/Scripts/Duskpedia.css]]
 |github             = eduardogott/duskpedia
 }}
@@ -30,7 +30,7 @@ No Vector 2022 e no Minerva, deixe a cor da aparência em '''Claro''' ou '''Escu
 * Cores de fundo escritas em predefinições viram a versão escura do mesmo matiz, em vez de sumirem.
 * Textos coloridos (assinaturas, por exemplo) são clareados.
 * O espaço das imagens fica escuro enquanto elas carregam; as transparentes ganham um contorno claro.
-* O logotipo da Wikipédia fica escondido (para mostrar, use <code>--dusk-logotipo: visible</code>, como em [[#Personalizar|Personalizar]]).
+* O logotipo da Wikipédia fica bem apagado. A opacidade está em <code>--dusk-logotipo</code> (0 esconde, 1 mostra normal), como em [[#Personalizar|Personalizar]].
 * A impressão continua clara.
 
 == Personalizar ==
@@ -41,7 +41,7 @@ html:root:root:root {
 	--dusk-fundo: #000;
 	--dusk-superficie: #0d0f13;
 	--background-color-base: #000;
-	--dusk-logotipo: visible;
+	--dusk-logotipo: 0.5;
 }
 </syntaxhighlight>
 
