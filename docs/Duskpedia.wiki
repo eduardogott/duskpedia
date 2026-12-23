@@ -45,6 +45,14 @@ html:root:root:root {
 }
 </syntaxhighlight>
 
+== Ronda ==
+Quem usa o [[Usuário:Little Sunshine/Ronda|Ronda]] (0.21.0 ou mais novo) pode deixar a barra e as janelas dele com as mesmas cores:
+# No Ronda, abra '''Preferências › Geral › Tema''' e escolha '''Outra folha de estilo'''.
+# Digite <code>Usuário:Hyperxzy/Scripts/Ronda-Dusk.css</code> e deixe marcado '''Usar o estilo do Ronda por baixo'''.
+# Confira a prévia e clique em '''Salvar'''.
+
+O tema é escuro sempre e funciona também sem o Duskpedia. Os links rápidos do Ronda nas listas e nos diffs seguem as cores da página.
+
 == Limitações ==
 * Mapas com rótulos e uniformes de futebol continuam com as cores originais.
 * O editor visual e os ''gadgets'' com cores próprias podem ter partes claras.

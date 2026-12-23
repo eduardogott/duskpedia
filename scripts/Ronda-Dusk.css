@@ -1,0 +1,250 @@
+/**
+ * Ronda-Dusk: o Dusk no Ronda (barra de patrulha da ptwiki)
+ *
+ * Versão: 0.1.0
+ * Código e histórico: https://github.com/eduardogott/duskpedia
+ * Documentação: [[Usuário:Hyperxzy/Duskpedia#Ronda]]
+ *
+ * Usar: no Ronda, em Preferências > Geral > Tema, escolha "Outra folha de estilo"
+ * e digite Usuário:Hyperxzy/Scripts/Ronda-Dusk.css. Deixe marcado "Usar o estilo
+ * do Ronda por baixo".
+ *
+ * O CSS do Ronda já usa as variáveis do Codex. Aqui elas ganham valores fixos, só
+ * dentro dos elementos do Ronda. O tema é escuro sempre e não depende do Duskpedia.
+ * A classe ronda-tema-dusk é a que o Ronda usa se a folha entrar na lista de temas.
+ */
+/*<nowiki>*/
+
+/* ------------------------------------------------------------------ *
+ * Paleta
+ * ------------------------------------------------------------------ */
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) #ronda-toolbar,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-hover-preview,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-menu,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-tooltip {
+	color-scheme: dark;
+	--ronda-dusk-fio: linear-gradient( 90deg, #6a8fdc, #b9a5e2 50%, #f0a36b );
+	--color-base: #d9dde5;
+	--color-emphasized: #f1f3f7;
+	--color-subtle: #9ea7b6;
+	--color-disabled: #737d8f;
+	--color-inverted: #fff;
+	--color-inverted-fixed: #fff;
+	--color-progressive: #8fb2f5;
+	--color-progressive--hover: #adc6fa;
+	--color-visited: #b9a5e2;
+	--color-destructive: #ff8f80;
+	--color-error: #ff8f80;
+	--color-warning: #e0b050;
+	--color-success: #5cc9a3;
+	--background-color-base: #1d2129;
+	--background-color-neutral: #262b35;
+	--background-color-neutral-subtle: #15181e;
+	--background-color-interactive: #262b35;
+	--background-color-interactive-subtle: #1d2129;
+	--background-color-interactive-subtle--hover: #2d3440;
+	--background-color-interactive-subtle--active: #363d4a;
+	--background-color-inverted: #262b35;
+	--background-color-progressive: #3a63bf;
+	--background-color-progressive-subtle: #24304d;
+	--background-color-destructive: #b83a2b;
+	--background-color-error: #b83a2b;
+	--background-color-error-subtle: #3c1a13;
+	--background-color-warning-subtle: #2f2610;
+	--border-color-base: #59637a;
+	--border-color-interactive: #59637a;
+	--border-color-subtle: #363d4a;
+	--border-color-muted: #2d3440;
+	--border-color-progressive: #6a8fdc;
+	--border-color-error: #ff8f80;
+	--border-color-warning: #8a6a1c;
+}
+
+/* ------------------------------------------------------------------ *
+ * Barra
+ * ------------------------------------------------------------------ */
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) #ronda-toolbar {
+	color: var( --color-base );
+	border-radius: 4px;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) #ronda-toolbar a {
+	color: var( --color-progressive );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) #ronda-toolbar .ronda-brand {
+	color: var( --color-emphasized );
+	background: var( --ronda-dusk-fio ) 0 100% / 100% 2px no-repeat, var( --background-color-inverted );
+}
+
+/* ------------------------------------------------------------------ *
+ * Janelas
+ * ------------------------------------------------------------------ */
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-overlay.ui-widget-overlay {
+	background: #000;
+	opacity: 0.6;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog.ui-dialog {
+	border-radius: 4px !important;
+	box-shadow: 0 12px 40px rgba( 0, 0, 0, 0.6 ) !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ui-dialog-titlebar {
+	color: var( --color-emphasized ) !important;
+	background: var( --ronda-dusk-fio ) 0 100% / 100% 2px no-repeat, var( --background-color-neutral-subtle ) !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ui-dialog-content {
+	color: var( --color-base );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-form a:not( .ui-button ) {
+	color: var( --color-progressive );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-form a:not( .ui-button ):visited {
+	color: var( --color-visited );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-form input[ type="checkbox" ],
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-form input[ type="radio" ] {
+	accent-color: var( --color-progressive );
+}
+
+/* ------------------------------------------------------------------ *
+ * Peças do jQuery UI, que só têm cores claras (o mesmo que o CSS principal
+ * faz no modo escuro da wiki)
+ * ------------------------------------------------------------------ */
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form input[ type="text" ],
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form input[ type="number" ],
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form textarea,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form select {
+	color: var( --color-base );
+	background: var( --background-color-neutral-subtle );
+	border: 1px solid var( --border-color-interactive );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form input:focus,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form textarea:focus,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form select:focus {
+	border-color: var( --border-color-progressive );
+	outline: 1px solid var( --border-color-progressive );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-list.ui-widget-content {
+	color: inherit;
+	background: transparent;
+	border-color: var( --border-color-subtle );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form .ui-state-error,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form input.ui-state-error,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form select.ui-state-error,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form textarea.ui-state-error,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) #ronda-toolbar .ui-state-error {
+	color: var( --color-base );
+	background: var( --background-color-error-subtle );
+	border-color: var( --color-error );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form .ui-state-highlight,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) #ronda-toolbar .ui-state-highlight {
+	color: var( --color-base );
+	background: var( --background-color-warning-subtle );
+	border-color: #6b5520;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form .ronda-log .ui-state-error,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form .ronda-log .ui-state-highlight {
+	background: transparent;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form .ronda-log .ui-state-error {
+	color: var( --color-error );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form .ui-progressbar {
+	background: var( --background-color-neutral );
+	border-color: var( --border-color-subtle );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-form .ui-progressbar-value {
+	background: var( --ronda-dusk-fio );
+	border-color: transparent;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ui-icon,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) #ronda-toolbar .ui-icon {
+	filter: invert( 1 );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ui-button-blue .ui-icon,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ui-button-red .ui-icon {
+	filter: none;
+}
+
+/* Abas das preferências */
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav {
+	background: transparent !important;
+	border: 0 !important;
+	border-bottom: 1px solid var( --border-color-subtle ) !important;
+	border-radius: 0 !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav li {
+	background: transparent !important;
+	border: 0 !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav li a {
+	color: var( --color-subtle ) !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav li a:hover {
+	color: var( --color-progressive ) !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav li.ui-tabs-active,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav li.ui-state-active {
+	background: var( --ronda-dusk-fio ) 0 100% / 100% 2px no-repeat !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav li.ui-tabs-active a,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-nav li.ui-state-active a {
+	color: var( --color-emphasized ) !important;
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-dialog .ronda-prefs-abas .ui-tabs-panel {
+	color: var( --color-base ) !important;
+	background: transparent !important;
+}
+
+/* Menus de sugestão, dicas e a prévia das Filas */
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-menu.ui-menu,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-tooltip.ui-tooltip,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-hover-preview {
+	color: var( --color-base );
+	background: var( --background-color-neutral );
+	border: 1px solid var( --border-color-base );
+	border-radius: 4px;
+	box-shadow: 0 4px 16px rgba( 0, 0, 0, 0.5 );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-menu.ui-menu .ui-menu-item a {
+	color: var( --color-base );
+}
+
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-menu.ui-menu .ui-menu-item a.ui-state-focus,
+html:is( .ronda-tema-personalizado, .ronda-tema-dusk ) .ronda-menu.ui-menu .ui-menu-item a.ui-state-hover {
+	color: var( --color-emphasized );
+	background: var( --background-color-interactive-subtle--active );
+	border-color: var( --border-color-base );
+}
+
+/*</nowiki>*/

@@ -1,8 +1,8 @@
-# Testa a folha de estilos e, no main, publica na wiki o que mudou.
+# Testa as folhas de estilos e, no main, publica na wiki o que mudou.
 #
 # - Pull requests e pushes em qualquer ramo: só testa (npm test).
-# - Push no main: testa e publica scripts/Duskpedia.css em
-#   Usuário:Hyperxzy/Scripts/Duskpedia.css e docs/Duskpedia.wiki em
+# - Push no main: testa e publica scripts/*.css em
+#   Usuário:Hyperxzy/Scripts/ e docs/Duskpedia.wiki em
 #   Usuário:Hyperxzy/Duskpedia, editando só as páginas que mudaram.
 #   Precisa dos segredos WIKI_BOT_USER e WIKI_BOT_PASSWORD (senha de robô de
 #   Especial:BotPasswords); sem eles, a publicação é pulada com um aviso.

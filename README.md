@@ -12,9 +12,13 @@ Na **primeira linha** de [Especial:Minha página/common.css](https://pt.wikipedi
 
 Para seguir o sistema operacional, ponha `(prefers-color-scheme: dark)` entre o `)` e o `;`. As opções e limitações estão na [documentação](docs/Duskpedia.wiki).
 
+## Tema para o Ronda
+
+[`scripts/Ronda-Dusk.css`](scripts/Ronda-Dusk.css) leva as mesmas cores ao [Ronda](https://github.com/LittSun/Ronda) (0.21.0 ou mais novo). No Ronda, em **Preferências › Geral › Tema**, escolha **Outra folha de estilo** e digite `Usuário:Hyperxzy/Scripts/Ronda-Dusk.css`. Não depende do Duskpedia.
+
 ## Como funciona
 
-Tudo está em [`scripts/Duskpedia.css`](scripts/Duskpedia.css), publicado como está:
+O modo escuro está em [`scripts/Duskpedia.css`](scripts/Duskpedia.css), publicado como está:
 
 1. **Variáveis.** Troca as variáveis do Codex (`--color-base` etc.), que os temas já usam.
 2. **Temas e interface.** Regras para as cores fixas dos temas antigos, da MediaWiki e da folha de estilos da wiki.
@@ -33,6 +37,7 @@ O workflow [`publicar.yml`](.github/workflows/publicar.yml) segue o do [wiki-scr
 | Origem | Página |
 |---|---|
 | `scripts/Duskpedia.css` | `Usuário:Hyperxzy/Scripts/Duskpedia.css` |
+| `scripts/Ronda-Dusk.css` | `Usuário:Hyperxzy/Scripts/Ronda-Dusk.css` |
 | `docs/Duskpedia.wiki` | `Usuário:Hyperxzy/Duskpedia` (pulada, com aviso, se foi editada na wiki) |
 
 Para ligar:
